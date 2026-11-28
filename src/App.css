@@ -34,7 +34,6 @@ h1 {
     background-color: #5F5E5A;
     color: #fff;
     font-size: 1rem;
-    /* transition: outline 0.5s ease-in; */
 }
 
 #task-input:focus {
@@ -55,16 +54,20 @@ h1 {
 }
 
 .list {
-    text-align: left;
+    text-align: center;
+    /* text-align: left; */
 }
 
 .list p {
     padding: 10px;
-    /* margin-top: 10px; */
     border-bottom: 1px solid #888780;
     display: flex;
     align-self:center;
     justify-content: space-between;
+}
+
+#no-task-message {
+    justify-self: center;
 }
 
 .list input[type='checkbox'] {

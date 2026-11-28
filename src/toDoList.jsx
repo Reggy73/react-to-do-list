@@ -35,7 +35,7 @@ function ToDoList(){
                 <input type='text' id='task-input' value={newTask} onChange={handleInputChange} placeholder='Add a task' />
                 <button type='submit' onClick={addTask}>Add task</button>
                 <div className='list'>
-                    {taskList}
+                    {taskList.length > 0 ? taskList : (<p id="no-task-message">No task added yet</p>)}
                 </div>
             </div>
         </>
