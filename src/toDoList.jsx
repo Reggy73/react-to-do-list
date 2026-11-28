@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 function ToDoList(){
     const [newTask, setNewTask] = useState('');
+    const [importance, setImportance] = useState('');
     const [task, setTask] = useState([]);
 
     function handleInputChange(event) {
@@ -10,8 +11,9 @@ function ToDoList(){
 
     function addTask(){
         if(newTask.length > 0){
-            setTask(t => [...t, newTask]);
+            setTask(t => [...t, {name: newTask, priority: importance}]);
             setNewTask('');
+            setImportance('');
         }   
     }
 
@@ -21,11 +23,11 @@ function ToDoList(){
         setTask(updatedTasks);
     }
 
-    // function moveTask() {
+    function setPriority(value) {
+        setImportance(value);
+    }
 
-    // }
-
-    const taskList = task.map((t, index) => <p key={index}><label><input type='checkbox'/><span>{t}</span></label><span><button>Move up</button><button onClick={() => deleteTask(index)}>Delete</button></span></p>)
+    const taskList = task.map((t, index) => <p key={index}><label><input type='checkbox'/><span>{t.name}</span>&nbsp;&nbsp;<span class={t.priority}>{t.priority}</span></label><span><button>Move up</button><button onClick={() => deleteTask(index)}>Delete</button></span></p>)
 
 
     return (
@@ -34,6 +36,11 @@ function ToDoList(){
                 <h1>To-do-list</h1>
                 <input type='text' id='task-input' value={newTask} onChange={handleInputChange} placeholder='Add a task' />
                 <button type='submit' onClick={addTask}>Add task</button>
+                <div id="button-container">
+                    <button onClick={() => setPriority("Low")}>Low</button>
+                    <button onClick={() => setPriority("Medium")}>Medium</button>
+                    <button onClick={() => setPriority("High")}>High</button>
+                </div>
                 <div className='list'>
                     {taskList.length > 0 ? taskList : (<p id="no-task-message">No task added yet</p>)}
                 </div>

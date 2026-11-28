@@ -53,9 +53,45 @@ h1 {
     transform: scale(1.1);
 }
 
+#button-container > button {
+    width: 80px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    margin: 10px 10px;
+    color: white;
+    background-color: #888788;
+    cursor: pointer;
+    transition: transform 0.7s ease;
+}
+
+.Low {
+    border: none;
+    border-radius: 10px;
+    padding: 5px;
+    background-color:  #2c1a01;
+}
+
+.Medium {
+    border: none;
+    border-radius: 10px;
+    padding: 5px;
+    background-color: #673e02;
+}
+
+.High {
+    border: none;
+    border-radius: 10px;
+    padding: 5px;
+    background-color: #03784b;
+}
+
+#button-container > button:hover {
+    transform: translateY(-3px) scale(1.1);
+}
+
 .list {
     text-align: center;
-    /* text-align: left; */
 }
 
 .list p {
